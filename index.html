@@ -25,6 +25,6 @@ nav: Home
 {%- endfor -%}{%- endfor -%}
 </ol></aside>
 </div>
-<div class="stories">{% for p in rest limit: 3 %}{% assign body = p.content | strip_html | strip %}<article><h2>{% if body != "" %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2><p>{{ p.summary }}</p></article>{% endfor %}</div>
+<div class="stories">{% for p in rest limit: 3 %}{% assign body = p.content | strip_html | strip %}<article>{% if p.image %}<a class="thumb" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/' | append: p.image | relative_url }}" alt="" width="1600" height="1000" loading="lazy"></a>{% endif %}<h2>{% if body != "" %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2><p>{{ p.summary }}</p></article>{% endfor %}</div>
 <p class="more"><a href="{{ '/news/' | relative_url }}">Read every story by week</a></p>
 </div>
