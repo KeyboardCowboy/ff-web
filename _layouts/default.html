@@ -18,8 +18,8 @@
 {%- else -%}
 <a class="flag" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 {%- endif -%}
-{% include nav.html %}
 </div></header>
+<div class="navbar"><div class="wrap">{% include nav.html %}</div></div>
 <main id="main">
 {{ content }}
 </main>
