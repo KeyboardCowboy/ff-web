@@ -4,7 +4,7 @@ week: 16
 order: 3
 summary: The last-place team’s claw prints are all over the title game, and its reward is the top pick in 2027.
 byline: Flash Gridley, roving correspondent
-image: news/2026-week-16-first-pick.svg
+image: news/2026-week-16-first-pick.jpg
 image_alt: A wide-eyed baby dactyl with orange wings sits on a podium marked 1, holding a football and a giant pencil.
 caption: The Dactyl on its perch, pencil sharpened, months ahead of schedule.
 ---

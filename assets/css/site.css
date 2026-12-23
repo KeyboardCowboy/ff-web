@@ -50,7 +50,7 @@ small { display: block; font-size: 16px; }
 .top, .stories { display: flex; flex-wrap: wrap; gap: 32px; }
 .lead { flex: 999 1 min(100%, 560px); min-width: 0; }
 .lead-art { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: clamp(220px, 42vw, 520px); background: var(--orange); }
-.lead-art.has-image { height: auto; aspect-ratio: 8 / 5; }
+.lead-art.has-image { height: auto; aspect-ratio: 7 / 4; }
 .lead-art > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .face-off { position: relative; display: flex; justify-content: center; width: 100%; }
 .face-off .helmet { width: 48%; max-width: 440px; }

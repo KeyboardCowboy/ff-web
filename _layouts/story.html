@@ -6,7 +6,7 @@ layout: default
 <h1>{{ page.title }}</h1>
 <p class="story-summary">{{ page.summary }}</p>
 <p class="story-date">{% if page.byline %}By {{ page.byline }}<br>{% endif %}{{ page.date | date: "%B %-d, %Y" }}, {% if page.week == 99 %}offseason{% else %}Week {{ page.week }}{% endif %}</p>
-{% if page.image %}<figure><img src="{{ '/assets/img/' | append: page.image | relative_url }}" alt="{{ page.image_alt }}" width="1600" height="1000">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
+{% if page.image %}<figure><img src="{{ '/assets/img/' | append: page.image | relative_url }}" alt="{{ page.image_alt }}" width="1344" height="768">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
 <div class="story-body">
 {{ content }}
 </div>

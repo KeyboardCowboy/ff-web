@@ -4,8 +4,8 @@ week: 16
 order: 1
 summary: The top two seeds meet for third place after one wild ballgame in Carolina tormented them both.
 byline: Flash Gridley, roving correspondent
-image: news/2026-week-16-third-place.svg
-image_alt: A grinning football jersey in a helmet and a caped champion in a winged, crowned helmet play tug-of-war over a giant third-place medal.
+image: news/2026-week-16-third-place.jpg
+image_alt: A grinning cartoon player in a navy helmet and a caped knight in a winged, crowned helmet play tug-of-war over a giant bronze medal marked 3.
 caption: The two top seeds, pictured not letting go.
 ---
 GREAT GALLOPING GRAVY BOATS! The cruelest blow of the semifinals was struck from the bench, dear reader. Captain Sturdy’s Picol Spears missed the title game by a measly 1.58 points while Bryce Young sat in reserve like a forgotten fruitcake. Out on the real gridiron, Young flung four touchdowns as Carolina walloped Cincinnati, 45 to 20. That was 38.5 points of fireworks, none of them counted! And Chris’s starter? Joe Burrow, quarterback of the walloped team, with 19.2. One switch would have won it. To salt the wound, The Tuten Cook advanced past a lineup that had the actual Bhayshul Tuten in it.

@@ -25,7 +25,7 @@ Each story is a file in `_posts`. The News page groups them by `week`, so old st
 - `title` and `summary` are required. Write the full story below the second `---`, and the headline links to it.
 - `lead: true` makes it the week's big story. Home shows the newest one.
 - Home also shows the three newest other stories. Use `order` to sort stories that share a date.
-- `image` is the headline picture, 1600 by 1000, in `assets/img/news`. Add `image_alt` to describe it, and `caption` if you want one.
+- `image` is the headline picture, 1344 by 768, in `assets/img/news`. Add `image_alt` to describe it, and `caption` if you want one.
 - `byline` adds the reporter's name, and the note that the details are made up.
 
 ### Pictures
