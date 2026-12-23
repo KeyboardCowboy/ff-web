@@ -10,7 +10,7 @@ nav: Home
 <div class="wrap front">
 <div class="top">
 <article class="lead">
-<div class="lead-art">{% if lead.image %}<img src="{{ '/assets/img/' | append: lead.image | relative_url }}" alt="{{ lead.image_alt }}">{% else %}{% include dots.html id="ht" color="#dc3f0a" %}<div class="face-off">{% include helmet.html c1="#0a2343" c2="#fff" %}{% include helmet.html c1="#fff" c2="#0a2343" flip=true %}</div>{% endif %}</div>
+<div class="lead-art{% if lead.image %} has-image{% endif %}">{% if lead.image %}<img src="{{ '/assets/img/' | append: lead.image | relative_url }}" alt="{{ lead.image_alt }}">{% else %}{% include dots.html id="ht" color="#dc3f0a" %}<div class="face-off">{% include helmet.html c1="#0a2343" c2="#fff" %}{% include helmet.html c1="#fff" c2="#0a2343" flip=true %}</div>{% endif %}</div>
 {% assign body = lead.content | strip_html | strip %}
 <h2>{% if body != "" %}<a href="{{ lead.url | relative_url }}">{{ lead.title }}</a>{% else %}{{ lead.title }}{% endif %}</h2>
 <p>{{ lead.summary }}</p>
@@ -26,4 +26,5 @@ nav: Home
 </ol></aside>
 </div>
 <div class="stories">{% for p in rest limit: 3 %}{% assign body = p.content | strip_html | strip %}<article><h2>{% if body != "" %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2><p>{{ p.summary }}</p></article>{% endfor %}</div>
+<p class="more"><a href="{{ '/news/' | relative_url }}">Read every story by week</a></p>
 </div>

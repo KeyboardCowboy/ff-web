@@ -1,4 +1,14 @@
 ---
 layout: default
 ---
-<article class="wrap story"><h1>{{ page.title }}</h1><p class="story-date">{{ page.date | date: "%B %-d, %Y" }}</p><p class="story-summary">{{ page.summary }}</p>{{ content }}</article>
+<article class="wrap story">
+<a class="back-link" href="{{ '/news/' | relative_url }}">All news</a>
+<h1>{{ page.title }}</h1>
+<p class="story-summary">{{ page.summary }}</p>
+<p class="story-date">{% if page.byline %}By {{ page.byline }}<br>{% endif %}{{ page.date | date: "%B %-d, %Y" }}, {% if page.week == 99 %}offseason{% else %}Week {{ page.week }}{% endif %}</p>
+{% if page.image %}<figure><img src="{{ '/assets/img/' | append: page.image | relative_url }}" alt="{{ page.image_alt }}" width="1600" height="1000">{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}</figure>{% endif %}
+<div class="story-body">
+{{ content }}
+</div>
+{% if page.byline %}<p class="fine">{{ site.data.home.news_note }}</p>{% endif %}
+</article>

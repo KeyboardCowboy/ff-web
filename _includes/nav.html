@@ -1,6 +1,6 @@
 <nav class="nav" aria-label="Main">
-{%- assign links = "Home|/,Teams|/teams/,Rules|/rules/,Draft & Keepers|/draft/" | split: "," -%}
+{%- assign links = "Home|/,News|/news/,Teams|/teams/,Rules|/rules/,Draft & Keepers|/draft/" | split: "," -%}
 {%- for l in links -%}{%- assign p = l | split: "|" -%}
-<a href="{{ p[1] | relative_url }}"{% if page.nav == p[0] %} aria-current="{% if page.url == p[1] %}page{% else %}true{% endif %}"{% endif %}>{{ p[0] | escape }}</a>
+<a href="{{ p[1] | relative_url }}"{% if page.nav == p[0] %} aria-current="{% if page.url == p[1] %}page{% else %}true{% endif %}"{% endif %}>{% if p[0] == "Draft & Keepers" %}Draft<span class="wide"> &amp; Keepers</span>{% else %}{{ p[0] | escape }}{% endif %}</a>
 {%- endfor -%}
 </nav>

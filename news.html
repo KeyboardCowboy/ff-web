@@ -1,0 +1,19 @@
+---
+layout: default
+title: News
+nav: News
+permalink: /news/
+---
+{%- assign weeks = site.posts | group_by_exp: "p", "p.season | times: 100 | plus: p.week" | sort: "name" | reverse -%}
+<div class="wrap newsroom">
+<h1>News</h1>
+<p class="lede">{{ site.data.home.news_note }}</p>
+{% for w in weeks -%}
+{%- assign first = w.items | first -%}
+{%- assign features = w.items | where: "lead", true -%}
+{%- assign briefs = w.items | where_exp: "p", "p.lead != true" | sort: "order" -%}
+<section class="week"><h2>{{ first.season }} {% if first.week == 99 %}offseason{% else %}Week {{ first.week }}{% endif %}</h2>
+{% for p in features %}<article class="feature">{% if p.image %}<a href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/assets/img/' | append: p.image | relative_url }}" alt="" width="1600" height="1000"></a>{% endif %}<div><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.summary }}</p></div></article>
+{% endfor %}<div class="stories">{% for p in briefs %}{% assign body = p.content | strip_html | strip %}<article><h3>{% if body != "" %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3><p>{{ p.summary }}</p></article>{% endfor %}</div>
+</section>
+{% endfor %}</div>

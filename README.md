@@ -20,7 +20,13 @@ Records, points, high scores, winning streaks and league records are worked out 
 
 ### News
 
-The newest post with `lead: true` is the big story. The three newest other posts sit underneath, using `order` when they share a date. Each needs a `title` and a `summary`. Write anything below the second `---` and the headline becomes a link to the full story.
+Each story is a file in `_posts`. The News page groups them by `week`, so old stories stay there. Leave `week` out for an offseason story.
+
+- `title` and `summary` are required. Write the full story below the second `---`, and the headline links to it.
+- `lead: true` makes it the week's big story. Home shows the newest one.
+- Home also shows the three newest other stories. Use `order` to sort stories that share a date.
+- `image` is the headline picture, 1600 by 1000, in `assets/img/news`. Add `image_alt` to describe it, and `caption` if you want one.
+- `byline` adds the reporter's name, and the note that the details are made up.
 
 ### Pictures
 

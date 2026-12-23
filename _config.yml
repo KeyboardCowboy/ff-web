@@ -14,5 +14,5 @@ defaults:
   - scope: {path: "", type: teams}
     values: {layout: team, nav: Teams}
   - scope: {path: "", type: posts}
-    values: {layout: story, nav: Home}
+    values: {layout: story, nav: News, season: 2026, week: 99}   # week 99 is the offseason
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
