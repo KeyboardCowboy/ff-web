@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.team | default: page.title | escape }} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class | default: layout.body_class }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead{% if page.url == '/' %} masthead-front{% endif %}"><div class="wrap">
+{%- if page.url == "/" -%}
+<div class="dateline"><span>{{ site.data.home.edition }}</span><span>{{ site.data.home.tagline }}</span></div>
+<h1 class="flag">{{ site.title }}</h1>
+{%- else -%}
+<a class="flag" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+{%- endif -%}
+{% include nav.html %}
+</div></header>
+<main id="main">
+{{ content }}
+</main>
+</body>
+</html>

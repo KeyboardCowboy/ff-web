@@ -1,0 +1,92 @@
+# One line per game. Records, high scores and streaks on the site are worked out from this file.
+# Playoff games get a "round". They count for high scores and streaks, not for the season record.
+# Week 1
+- {week: 1, away: shane, away_score: 137.5, home: kristin, home_score: 148.36}
+- {week: 1, away: chris, away_score: 77.26, home: laura, home_score: 111.72}
+- {week: 1, away: ross, away_score: 117.26, home: matt, home_score: 159.2}
+- {week: 1, away: faith, away_score: 142.32, home: anna, home_score: 126.76}
+- {week: 1, away: tim, away_score: 117.54, home: renee, home_score: 117.7}
+# Week 2
+- {week: 2, away: chris, away_score: 130.38, home: shane, home_score: 79.7}
+- {week: 2, away: kristin, away_score: 132.32, home: ross, home_score: 140.42}
+- {week: 2, away: laura, away_score: 84.52, home: faith, home_score: 137.26}
+- {week: 2, away: matt, away_score: 145.28, home: tim, home_score: 106.78}
+- {week: 2, away: anna, away_score: 131.0, home: renee, home_score: 127.96}
+# Week 3
+- {week: 3, away: shane, away_score: 161.4, home: ross, home_score: 95.06}
+- {week: 3, away: faith, away_score: 121.78, home: chris, home_score: 97.94}
+- {week: 3, away: tim, away_score: 124.58, home: kristin, home_score: 109.88}
+- {week: 3, away: renee, away_score: 99.24, home: laura, home_score: 127.66}
+- {week: 3, away: anna, away_score: 130.34, home: matt, home_score: 149.44}
+# Week 4
+- {week: 4, away: faith, away_score: 84.32, home: shane, home_score: 116.04}
+- {week: 4, away: ross, away_score: 63.72, home: tim, home_score: 124.12}
+- {week: 4, away: chris, away_score: 96.46, home: renee, home_score: 93.7}
+- {week: 4, away: kristin, away_score: 160.04, home: anna, home_score: 181.28}
+- {week: 4, away: laura, away_score: 120.82, home: matt, home_score: 107.8}
+# Week 5
+- {week: 5, away: shane, away_score: 109.54, home: tim, home_score: 132.06}
+- {week: 5, away: renee, away_score: 119.34, home: faith, home_score: 116.3}
+- {week: 5, away: anna, away_score: 127.86, home: ross, home_score: 81.3}
+- {week: 5, away: matt, away_score: 197.34, home: chris, home_score: 146.8}
+- {week: 5, away: laura, away_score: 166.06, home: kristin, home_score: 110.54}
+# Week 6
+- {week: 6, away: renee, away_score: 119.78, home: shane, home_score: 124.06}
+- {week: 6, away: tim, away_score: 107.36, home: anna, home_score: 79.34}
+- {week: 6, away: faith, away_score: 121.02, home: matt, home_score: 143.14}
+- {week: 6, away: ross, away_score: 105.9, home: laura, home_score: 119.7}
+- {week: 6, away: chris, away_score: 104.44, home: kristin, home_score: 91.5}
+# Week 7
+- {week: 7, away: shane, away_score: 122.12, home: anna, home_score: 129.26}
+- {week: 7, away: matt, away_score: 114.4, home: renee, home_score: 90.1}
+- {week: 7, away: laura, away_score: 115.94, home: tim, home_score: 67.22}
+- {week: 7, away: kristin, away_score: 132.82, home: faith, home_score: 130.68}
+- {week: 7, away: chris, away_score: 138.38, home: ross, home_score: 66.22}
+# Week 8
+- {week: 8, away: matt, away_score: 122.84, home: shane, home_score: 139.7}
+- {week: 8, away: anna, away_score: 115.52, home: laura, home_score: 69.66}
+- {week: 8, away: renee, away_score: 110.7, home: kristin, home_score: 126.28}
+- {week: 8, away: tim, away_score: 117.78, home: chris, home_score: 191.98}
+- {week: 8, away: faith, away_score: 162.78, home: ross, home_score: 125.46}
+# Week 9
+- {week: 9, away: shane, away_score: 126.8, home: laura, home_score: 120.96}
+- {week: 9, away: kristin, away_score: 139.26, home: matt, home_score: 99.98}
+- {week: 9, away: chris, away_score: 152.34, home: anna, home_score: 155.48}
+- {week: 9, away: ross, away_score: 72.36, home: renee, home_score: 117.2}
+- {week: 9, away: faith, away_score: 100.74, home: tim, home_score: 116.06}
+# Week 10
+- {week: 10, away: kristin, away_score: 123.06, home: shane, home_score: 106.22}
+- {week: 10, away: laura, away_score: 98.12, home: chris, home_score: 136.86}
+- {week: 10, away: matt, away_score: 163.58, home: ross, home_score: 101.34}
+- {week: 10, away: anna, away_score: 74.8, home: faith, home_score: 137.38}
+- {week: 10, away: renee, away_score: 125.76, home: tim, home_score: 186.86}
+# Week 11
+- {week: 11, away: shane, away_score: 93.94, home: chris, home_score: 98.6}
+- {week: 11, away: ross, away_score: 90.96, home: kristin, home_score: 114.76}
+- {week: 11, away: faith, away_score: 98.4, home: laura, home_score: 95.1}
+- {week: 11, away: tim, away_score: 184.4, home: matt, home_score: 154.64}
+- {week: 11, away: renee, away_score: 138.1, home: anna, home_score: 102.34}
+# Week 12
+- {week: 12, away: ross, away_score: 71.34, home: shane, home_score: 115.82}
+- {week: 12, away: chris, away_score: 111.44, home: faith, home_score: 130.74}
+- {week: 12, away: kristin, away_score: 133.94, home: tim, home_score: 102.62}
+- {week: 12, away: laura, away_score: 111.46, home: renee, home_score: 159.44}
+- {week: 12, away: matt, away_score: 154.02, home: anna, home_score: 160.22}
+# Week 13
+- {week: 13, away: shane, away_score: 119.36, home: faith, home_score: 76.28}
+- {week: 13, away: tim, away_score: 137.48, home: ross, home_score: 102.56}
+- {week: 13, away: renee, away_score: 94.12, home: chris, home_score: 109.84}
+- {week: 13, away: anna, away_score: 117.86, home: kristin, home_score: 75.7}
+- {week: 13, away: matt, away_score: 130.66, home: laura, home_score: 104.1}
+# Week 14
+- {week: 14, away: tim, away_score: 99.98, home: shane, home_score: 124.44}
+- {week: 14, away: faith, away_score: 152.54, home: renee, home_score: 133.96}
+- {week: 14, away: ross, away_score: 67.78, home: anna, home_score: 135.08}
+- {week: 14, away: chris, away_score: 124.98, home: matt, home_score: 98.2}
+- {week: 14, away: kristin, away_score: 116.56, home: laura, home_score: 151.34}
+# Week 15
+- {week: 15, away: tim, away_score: 141.24, home: anna, home_score: 134.5, round: Semifinal}
+- {week: 15, away: matt, away_score: 123.86, home: chris, home_score: 122.28, round: Semifinal}
+- {week: 15, away: shane, away_score: 100.58, home: faith, home_score: 125.34, round: Consolation}
+- {week: 15, away: laura, away_score: 76.46, home: kristin, home_score: 106.98, round: Consolation}
+- {week: 15, away: ross, away_score: 116.54, home: renee, home_score: 146.94, round: Consolation}

@@ -1,0 +1,29 @@
+---
+layout: default
+nav: Home
+---
+{%- assign lead = site.posts | where: "lead", true | first -%}
+{%- assign rest = site.posts | where_exp: "p", "p.lead != true" -%}
+{%- assign newest = rest | first -%}
+{%- assign group = rest | where_exp: "p", "p.date == newest.date" | sort: "order" -%}
+{%- if group.size >= 3 -%}{%- assign rest = group -%}{%- endif -%}
+<div class="wrap front">
+<div class="top">
+<article class="lead">
+<div class="lead-art">{% if lead.image %}<img src="{{ '/assets/img/' | append: lead.image | relative_url }}" alt="{{ lead.image_alt }}">{% else %}{% include dots.html id="ht" color="#dc3f0a" %}<div class="face-off">{% include helmet.html c1="#0a2343" c2="#fff" %}{% include helmet.html c1="#fff" c2="#0a2343" flip=true %}</div>{% endif %}</div>
+{% assign body = lead.content | strip_html | strip %}
+<h2>{% if body != "" %}<a href="{{ lead.url | relative_url }}">{{ lead.title }}</a>{% else %}{{ lead.title }}{% endif %}</h2>
+<p>{{ lead.summary }}</p>
+</article>
+<aside class="standings" aria-labelledby="standings"><h2 id="standings">{{ site.data.home.standings_title }}</h2>
+<ol>
+{%- for n in (1..site.teams.size) -%}{%- for t in site.teams -%}
+{%- assign now = t.seasons | where: "year", site.season | first -%}
+{%- if now.finish != n -%}{%- continue -%}{%- endif -%}
+{%- assign slug = t.slug -%}{%- include season.html team=slug year=site.season -%}
+<li><span class="rank">{{ n }}</span><span><a href="{{ t.url | relative_url }}">{{ t.manager }}</a><small>{{ t.team }}</small></span><span class="rec">{{ s_rec }}</span></li>
+{%- endfor -%}{%- endfor -%}
+</ol></aside>
+</div>
+<div class="stories">{% for p in rest limit: 3 %}{% assign body = p.content | strip_html | strip %}<article><h2>{% if body != "" %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h2><p>{{ p.summary }}</p></article>{% endfor %}</div>
+</div>

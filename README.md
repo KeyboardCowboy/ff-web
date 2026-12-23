@@ -1,1 +1,47 @@
 # ff-web
+
+The website for our family fantasy football league. It's a Jekyll site, so GitHub Pages builds it by itself whenever `main` changes.
+
+This repository is public, history included. Use first names only, and ask people before adding their photo.
+
+## Updating the site
+
+| To change | Edit |
+| --- | --- |
+| News on Home | Add a file to `_posts`, named `2026-12-29-short-title.md` |
+| "Week 16 edition" and the standings heading | `_data/home.yml` |
+| Weekly scores | `_data/games/2026.yml`, one line per game |
+| A team's name, picture, bio or finish | Its file in `_teams` |
+| The bio questions | `_data/bio_questions.yml` |
+| Draft order and keepers | `_data/draft.yml`, and change `updated` each time |
+| Rules | `rules.html`, and change `updated` at the top |
+
+Records, points, high scores, winning streaks and league records are worked out from the scores, so you never type those in.
+
+### News
+
+The newest post with `lead: true` is the big story. The three newest other posts sit underneath, using `order` when they share a date. Each needs a `title` and a `summary`. Write anything below the second `---` and the headline becomes a link to the full story.
+
+### Pictures
+
+- Team pictures go in `assets/img/teams`. Put the file name in the team's `avatar` line. With no picture, the site draws a helmet.
+- Photos of managers go in `assets/img/people`. Put the file name in the team's `photo` line, and the card on their page flips over to show it.
+
+### A new season
+
+1. Add a scores file, such as `_data/games/2027.yml`.
+2. Add a 2027 entry at the top of `seasons` in every team file. `finish` is their place in the standings.
+3. Change `season` in `_config.yml`.
+
+## Previewing on your computer
+
+```
+bundle install
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000/ff-web/.
+
+## Fonts
+
+The fonts in `assets/fonts` are open source. Their licenses are next to them.

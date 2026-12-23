@@ -1,0 +1,24 @@
+# The Draft & Keepers page. Change "updated" every time you edit this file.
+year: 2027
+updated: 2026-12-23
+draft_date: To be announced
+keepers_lock: To be announced
+note: Picks 7 to 10 are settled after Week 16.
+
+# "manager" is the file name in _teams. Use "label" instead while a spot is undecided.
+# When a keeper comes in, add three lines under that pick, for example:
+#   keeper: Brock Purdy
+#   costs: Round 9
+#   keep_again: "No"
+picks:
+  - manager: ross
+  - manager: renee
+  - manager: laura
+  - manager: kristin
+  - manager: shane
+  - manager: faith
+  - label: Loser of Chris vs. Anna
+  - label: Winner of Chris vs. Anna
+  - label: Loser of Tim vs. Matt
+  - label: Winner of Tim vs. Matt
+    note: League champion

@@ -1,0 +1,13 @@
+{%- comment -%} One team's regular season. In: team, year. Sets s_w, s_l, s_t, s_pf, s_pa, s_rec. {%- endcomment -%}
+{%- assign s_w = 0 -%}{%- assign s_l = 0 -%}{%- assign s_t = 0 -%}{%- assign s_pf = 0 -%}{%- assign s_pa = 0 -%}
+{%- assign _y = include.year | append: "" -%}
+{%- for g in site.data.games[_y] -%}
+{%- if g.round -%}{%- continue -%}{%- endif -%}
+{%- if g.home == include.team -%}{%- assign _me = g.home_score -%}{%- assign _op = g.away_score -%}
+{%- elsif g.away == include.team -%}{%- assign _me = g.away_score -%}{%- assign _op = g.home_score -%}
+{%- else -%}{%- continue -%}{%- endif -%}
+{%- assign s_pf = s_pf | plus: _me -%}{%- assign s_pa = s_pa | plus: _op -%}
+{%- if _me > _op -%}{%- assign s_w = s_w | plus: 1 -%}{%- elsif _me < _op -%}{%- assign s_l = s_l | plus: 1 -%}{%- else -%}{%- assign s_t = s_t | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign s_rec = s_w | append: "-" | append: s_l -%}
+{%- if s_t > 0 -%}{%- assign s_rec = s_rec | append: "-" | append: s_t -%}{%- endif -%}

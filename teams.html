@@ -1,0 +1,26 @@
+---
+layout: default
+title: Teams
+nav: Teams
+permalink: /teams/
+body_class: navy
+---
+{%- capture order -%}{%- for n in (1..site.teams.size) -%}{%- for t in site.teams -%}{%- assign now = t.seasons | where: "year", site.season | first -%}{%- if now.finish == n -%}{{ t.slug }},{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- assign slugs = order | strip | split: "," -%}
+<div class="field">{% include dots.html id="dm" color="#14335c" %}
+<div class="wrap roster"><h1>Meet the teams</h1><p class="lede">Pick a card to read about the person behind it. Cards are in order of the {{ site.season }} regular-season standings.</p>
+<ul class="cards">{% for s in slugs %}{% assign who = site.teams | where: "slug", s | first %}<li><a href="{{ who.url | relative_url }}">{% include card.html t=who %}</a></li>{% endfor %}</ul></div></div>
+{%- assign r_high = 0 -%}{%- assign r_pts = 0 -%}{%- assign r_run = 0 -%}{%- assign r_win = 0 -%}
+{%- for tm in site.teams -%}{%- assign sl = tm.slug -%}
+{%- include marks.html team=sl -%}
+{%- if m_high > r_high -%}{%- assign r_high = m_high -%}{%- capture r_high_by -%}{{ tm.manager }}, Week {{ m_high_week }} of {{ m_high_year }}{%- endcapture -%}{%- endif -%}
+{%- if m_run > r_run -%}{%- assign r_run = m_run -%}{%- capture r_run_by -%}{{ tm.manager }}, Weeks {{ m_run_from }} to {{ m_run_to }} of {{ m_run_year }}{%- endcapture -%}{%- endif -%}
+{%- if m_win > r_win -%}{%- assign r_win = m_win -%}{%- assign loser = site.teams | where: "slug", m_win_opp | first -%}{%- capture r_win_by -%}{{ tm.manager }} over {{ loser.manager }}, Week {{ m_win_week }} of {{ m_win_year }}{%- endcapture -%}{%- endif -%}
+{%- for sn in tm.seasons -%}{%- include season.html team=sl year=sn.year -%}{%- if s_pf > r_pts -%}{%- assign r_pts = s_pf -%}{%- capture r_pts_by -%}{{ tm.manager }}, {{ sn.year }}{%- endcapture -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+<section class="records"><div class="wrap"><h2>League records</h2><dl>
+<div><dt>Highest score</dt><dd class="big">{% include num.html n=r_high %}</dd><dd>{{ r_high_by }}</dd></div>
+<div><dt>Most points in a season</dt><dd class="big">{% include num.html n=r_pts %}</dd><dd>{{ r_pts_by }}</dd></div>
+<div><dt>Longest winning streak</dt><dd class="big">{{ r_run }} in a row</dd><dd>{{ r_run_by }}</dd></div>
+<div><dt>Biggest win</dt><dd class="big">{% include num.html n=r_win %}</dd><dd>{{ r_win_by }}</dd></div>
+</dl></div></section>

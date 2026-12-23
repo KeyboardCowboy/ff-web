@@ -1,0 +1,11 @@
+{%- comment -%} The front of a team's card for the current season. In: t (a team page). {%- endcomment -%}
+{%- assign t = include.t -%}{%- assign _slug = t.slug -%}
+{%- include season.html team=_slug year=site.season -%}
+{%- include marks.html team=_slug year=site.season -%}
+{%- assign _now = t.seasons | where: "year", site.season | first -%}
+<div class="card">
+<div class="card-art">{% if t.avatar %}<img src="{{ '/assets/img/teams/' | append: t.avatar | relative_url }}" alt="{{ t.team }} team picture" width="480" height="480">{% else %}{% include helmet.html c1="#0a2343" c2="#fb4f14" %}{% endif %}</div>
+<div class="card-tag">{{ site.season }}{% if t.since == site.season %} rookie{% endif %}</div>
+<div class="card-name"><strong>{{ t.team }}</strong><span>Managed by {{ t.manager }}</span></div>
+<dl class="card-stats"><div><dt>Record</dt><dd>{{ s_rec }}</dd></div><div><dt>Finish</dt><dd>{% include place.html n=_now.finish %}</dd></div><div><dt>High</dt><dd>{% include num.html n=m_high %}</dd></div></dl>
+</div>

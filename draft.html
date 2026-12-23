@@ -1,0 +1,20 @@
+---
+layout: default
+title: Draft & Keepers
+nav: Draft & Keepers
+permalink: /draft/
+body_class: navy
+---
+{%- assign d = site.data.draft -%}{%- assign in = d.picks | where_exp: "p", "p.keeper" | size -%}
+<div class="field">{% include dots.html id="dd" color="#14335c" %}
+<div class="wrap lineup"><div class="lineup-card"><div class="slot"></div>
+<div class="lineup-head"><div><h1>{{ d.year }} lineup card</h1><p>Draft order and keepers for all ten teams</p></div><p class="stamp">Last updated<strong>{{ d.updated | date: "%B %-d, %Y" }}</strong></p></div>
+<dl class="lineup-facts"><div><dt>Draft date</dt><dd>{{ d.draft_date }}</dd></div><div><dt>Keepers lock</dt><dd>{{ d.keepers_lock }}</dd></div><div><dt>Keepers in</dt><dd>{{ in }} of {{ d.picks.size }}</dd></div></dl>
+<div class="scroll" tabindex="0" role="region" aria-label="Draft order and keepers"><table class="picks"><thead><tr><th scope="col">Pick</th><th scope="col">Manager</th><th scope="col">Keeper</th><th scope="col">Costs</th><th scope="col">Can be kept in {{ d.year | plus: 1 }}?</th></tr></thead><tbody>
+{%- if in == 0 -%}<tr class="example"><td></td><td>Example<small>How a filled-in row looks</small></td><td>Brock Purdy</td><td>Round 9</td><td>No</td></tr>{%- endif -%}
+{%- for p in d.picks -%}{%- assign t = site.teams | where: "slug", p.manager | first -%}
+<tr><td class="pick">{{ forloop.index }}</td><td>{% if p.manager %}{{ t.manager }}<small>{{ t.team }}</small>{% else %}{{ p.label }}{% if p.note %}<small>{{ p.note }}</small>{% endif %}{% endif %}</td><td>{% if p.keeper %}{{ p.keeper }}{% else %}<span class="none">Not picked yet</span>{% endif %}</td><td>{{ p.costs }}</td><td>{{ p.keep_again }}</td></tr>
+{%- endfor -%}
+</tbody></table></div>
+<p class="lineup-note">{{ d.note }} This is the round 1 order, and it reverses in every even round. See the <a href="{{ '/rules/' | relative_url }}">rules</a> for how keeper costs work.</p>
+</div></div></div>

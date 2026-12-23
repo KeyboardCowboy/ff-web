@@ -1,0 +1,18 @@
+title: The Family Football Times
+description: News, teams, rules and the draft for our family fantasy football league.
+url: https://keyboardcowboy.github.io
+baseurl: /ff-web
+theme: null            # our own design, so GitHub’s default theme stays out
+timezone: America/Denver
+season: 2026
+permalink: /news/:year/:month/:day/:title/
+collections:
+  teams:
+    output: true
+    permalink: /teams/:name/
+defaults:
+  - scope: {path: "", type: teams}
+    values: {layout: team, nav: Teams}
+  - scope: {path: "", type: posts}
+    values: {layout: story, nav: Home}
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

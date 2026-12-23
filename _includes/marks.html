@@ -1,0 +1,21 @@
+{%- comment -%} One team's best marks across every season, or one season if "year" is given. In: team.
+Sets m_high/_week/_year, m_run/_from/_to/_year, m_win/_opp/_week/_year. A winning run doesn't carry over between seasons. {%- endcomment -%}
+{%- assign m_high = 0 -%}{%- assign m_run = 0 -%}{%- assign m_win = 0 -%}
+{%- assign _only = include.year | append: "" -%}
+{%- for _s in site.data.games -%}
+{%- if _only != "" and _s[0] != _only -%}{%- continue -%}{%- endif -%}
+{%- assign _run = 0 -%}{%- assign _list = _s[1] | sort: "week" -%}
+{%- for g in _list -%}
+{%- if g.home == include.team -%}{%- assign _me = g.home_score -%}{%- assign _op = g.away_score -%}{%- assign _who = g.away -%}
+{%- elsif g.away == include.team -%}{%- assign _me = g.away_score -%}{%- assign _op = g.home_score -%}{%- assign _who = g.home -%}
+{%- else -%}{%- continue -%}{%- endif -%}
+{%- if _me > m_high -%}{%- assign m_high = _me -%}{%- assign m_high_week = g.week -%}{%- assign m_high_year = _s[0] -%}{%- endif -%}
+{%- if _me > _op -%}
+{%- if _run == 0 -%}{%- assign _from = g.week -%}{%- endif -%}
+{%- assign _run = _run | plus: 1 -%}
+{%- if _run > m_run -%}{%- assign m_run = _run -%}{%- assign m_run_from = _from -%}{%- assign m_run_to = g.week -%}{%- assign m_run_year = _s[0] -%}{%- endif -%}
+{%- assign _by = _me | minus: _op -%}
+{%- if _by > m_win -%}{%- assign m_win = _by -%}{%- assign m_win_opp = _who -%}{%- assign m_win_week = g.week -%}{%- assign m_win_year = _s[0] -%}{%- endif -%}
+{%- else -%}{%- assign _run = 0 -%}{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}

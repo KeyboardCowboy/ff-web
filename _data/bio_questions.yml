@@ -1,0 +1,6 @@
+- {key: pregame_ritual, label: Pregame ritual}
+- {key: family_fit, label: How you fit into the family}
+- {key: nfl_team, label: Favorite NFL team}
+- {key: years_playing, label: Years playing fantasy football}
+- {key: best_call, label: Best call of the season}
+- {key: message, label: Message for the league}

@@ -1,0 +1,8 @@
+{%- assign _c = include.n | times: 100 | round -%}
+{%- assign _w = _c | divided_by: 100 -%}
+{%- assign _f = _c | modulo: 100 -%}
+{%- if _w >= 1000 -%}
+{%- assign _r = _w | modulo: 1000 | plus: 1000 | append: "" | slice: 1, 3 -%}
+{{ _w | divided_by: 1000 }},{{ _r }}
+{%- else -%}{{ _w }}{%- endif -%}
+.{{ _f | plus: 100 | append: "" | slice: 1, 2 }}

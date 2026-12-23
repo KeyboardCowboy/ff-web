@@ -1,0 +1,1 @@
+{%- assign _t = include.n | modulo: 100 -%}{%- assign _o = include.n | modulo: 10 -%}{{ include.n }}{% if _t > 10 and _t < 14 %}th{% elsif _o == 1 %}st{% elsif _o == 2 %}nd{% elsif _o == 3 %}rd{% else %}th{% endif -%}

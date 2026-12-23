@@ -1,0 +1,6 @@
+<nav class="nav" aria-label="Main">
+{%- assign links = "Home|/,Teams|/teams/,Rules|/rules/,Draft & Keepers|/draft/" | split: "," -%}
+{%- for l in links -%}{%- assign p = l | split: "|" -%}
+<a href="{{ p[1] | relative_url }}"{% if page.nav == p[0] %} aria-current="{% if page.url == p[1] %}page{% else %}true{% endif %}"{% endif %}>{{ p[0] | escape }}</a>
+{%- endfor -%}
+</nav>
