@@ -15,7 +15,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
-html:has(.jump) { scroll-padding-top: 96px; }
+html:has(.jump) { scroll-padding-top: 96px; scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--navy); font: 400 17px/1.5 var(--text); }
 body.navy { background: var(--navy); }
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
@@ -231,4 +231,5 @@ small { display: block; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flip { transition: none; }
+  html:has(.jump) { scroll-behavior: auto; }
 }
