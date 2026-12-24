@@ -26,6 +26,7 @@ Each story is a file in `_posts`. The News page groups them by `week`, so old st
 - `lead: true` makes it the week's big story. Home shows the newest one.
 - Home also shows the three newest other stories. Use `order` to sort stories that share a date.
 - `image` is the headline picture, 1344 by 768, in `assets/img/news`. Add `image_alt` to describe it, and `caption` if you want one.
+- When someone shares a link, the preview shows the newest `lead` story's picture. A story's own link shows its own picture. Use a JPG, because previews don't show SVGs.
 - `byline` adds the reporter's name, and the note that the details are made up.
 
 ### Pictures

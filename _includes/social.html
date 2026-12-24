@@ -1,0 +1,15 @@
+{%- comment -%} The card people see when a link is texted or posted. Stories show their own picture; every other page shows the newest headline story's. {%- endcomment -%}
+{%- assign lead = site.posts | where: "lead", true | first -%}
+{%- assign pic = page.image | default: lead.image -%}
+{%- if page.image -%}{%- assign alt = page.image_alt -%}{%- else -%}{%- assign alt = lead.image_alt -%}{%- endif -%}
+{%- if page.url == "/" -%}{%- assign name = site.title -%}{%- else -%}{%- assign name = page.team | default: page.title -%}{%- endif -%}
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:type" content="{% if page.layout == 'story' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ name | escape }}">
+<meta property="og:description" content="{{ page.summary | default: site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if pic %}<meta property="og:image" content="{{ '/assets/img/' | append: pic | absolute_url }}">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="{{ alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
