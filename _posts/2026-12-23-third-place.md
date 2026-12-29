@@ -1,7 +1,7 @@
 ---
 title: Benched hero haunts Chris! Anna awaits in battle for third
 week: 16
-order: 1
+order: 4
 summary: The top two seeds meet for third place after one wild ballgame in Carolina tormented them both.
 byline: Flash Gridley, roving correspondent
 image: news/2026-week-16-third-place.jpg

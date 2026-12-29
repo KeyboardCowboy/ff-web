@@ -90,3 +90,9 @@
 - {week: 15, away: shane, away_score: 100.58, home: faith, home_score: 125.34, round: Consolation}
 - {week: 15, away: laura, away_score: 76.46, home: kristin, home_score: 106.98, round: Consolation}
 - {week: 15, away: ross, away_score: 116.54, home: renee, home_score: 146.94, round: Consolation}
+# Week 16
+- {week: 16, away: tim, away_score: 115.64, home: matt, home_score: 107.64, round: Championship}
+- {week: 16, away: chris, away_score: 150.48, home: anna, home_score: 106.46, round: Third place}
+- {week: 16, away: kristin, away_score: 96.32, home: faith, home_score: 115.74, round: Consolation}
+- {week: 16, away: renee, away_score: 145.48, home: shane, home_score: 66.38, round: Consolation}
+- {week: 16, away: ross, away_score: 36.4, home: laura, home_score: 103.4, round: Consolation}

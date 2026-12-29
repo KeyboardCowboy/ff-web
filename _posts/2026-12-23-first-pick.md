@@ -1,7 +1,7 @@
 ---
 title: Dactyl feeds the finalists! Ross claims the first pick
 week: 16
-order: 3
+order: 6
 summary: The last-place team’s claw prints are all over the title game, and its reward is the top pick in 2027.
 byline: Flash Gridley, roving correspondent
 image: news/2026-week-16-first-pick.jpg

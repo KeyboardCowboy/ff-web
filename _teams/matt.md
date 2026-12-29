@@ -19,5 +19,5 @@ seasons:
   - year: 2026
     finish: 3      # regular-season place
     pickups: 13
-    playoffs: "Championship game"
+    playoffs: "Runner-up"
 ---

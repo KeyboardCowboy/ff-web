@@ -19,5 +19,5 @@ seasons:
   - year: 2026
     finish: 2      # regular-season place
     pickups: 47
-    playoffs: "Third-place game"
+    playoffs: "Third place"
 ---

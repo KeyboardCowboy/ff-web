@@ -18,6 +18,6 @@ message:
 seasons:
   - year: 2026
     finish: 8      # regular-season place
-    pickups: 17
+    pickups: 18
     playoffs: "Missed"
 ---
