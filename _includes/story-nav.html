@@ -1,16 +1,16 @@
-{%- comment -%} Links to the stories on either side of this one, in the order the News page lists them. {%- endcomment -%}
-{%- assign weeks = site.posts | group_by_exp: "p", "p.season | times: 100 | plus: p.week" | sort: "name" | reverse -%}
-{%- assign prev = nil -%}{%- assign next = nil -%}{%- assign last = nil -%}{%- assign found = false -%}
-{%- for w in weeks -%}
-{%- assign features = w.items | where: "lead", true -%}
-{%- assign briefs = w.items | where_exp: "p", "p.lead != true" | sort: "order" -%}
-{%- assign ordered = features | concat: briefs -%}
-{%- for p in ordered -%}
+{%- comment -%} Previous goes back in time and Next goes forward, ending at the newest headline story. Stories from the same day run from the smallest up to that day's headline. {%- endcomment -%}
+{%- assign days = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" | sort: "name" | reverse -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}{%- assign newer = nil -%}{%- assign found = false -%}
+{%- for d in days -%}
+{%- assign features = d.items | where: "lead", true -%}
+{%- assign briefs = d.items | where_exp: "p", "p.lead != true" | sort: "order" -%}
+{%- assign newest_first = features | concat: briefs -%}
+{%- for p in newest_first -%}
 {%- assign body = p.content | strip_html | strip -%}
-{%- if p.url == page.url -%}{%- assign prev = last -%}{%- assign found = true -%}
+{%- if p.url == page.url -%}{%- assign next = newer -%}{%- assign found = true -%}
 {%- elsif body != "" -%}
-{%- if found and next == nil -%}{%- assign next = p -%}{%- endif -%}
-{%- assign last = p -%}
+{%- if found and prev == nil -%}{%- assign prev = p -%}{%- endif -%}
+{%- assign newer = p -%}
 {%- endif -%}
 {%- endfor -%}
 {%- endfor -%}
