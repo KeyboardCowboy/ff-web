@@ -1,0 +1,22 @@
+{%- comment -%} Links to the stories on either side of this one, in the order the News page lists them. {%- endcomment -%}
+{%- assign weeks = site.posts | group_by_exp: "p", "p.season | times: 100 | plus: p.week" | sort: "name" | reverse -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}{%- assign last = nil -%}{%- assign found = false -%}
+{%- for w in weeks -%}
+{%- assign features = w.items | where: "lead", true -%}
+{%- assign briefs = w.items | where_exp: "p", "p.lead != true" | sort: "order" -%}
+{%- assign ordered = features | concat: briefs -%}
+{%- for p in ordered -%}
+{%- assign body = p.content | strip_html | strip -%}
+{%- if p.url == page.url -%}{%- assign prev = last -%}{%- assign found = true -%}
+{%- elsif body != "" -%}
+{%- if found and next == nil -%}{%- assign next = p -%}{%- endif -%}
+{%- assign last = p -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- if prev or next -%}
+<nav class="story-nav" aria-label="More stories">
+{% if prev %}<a class="prev" href="{{ prev.url | relative_url }}" rel="prev"><span>Previous</span><strong>{{ prev.title }}</strong><small>{{ prev.season }} {% if prev.week == 99 %}offseason{% else %}Week {{ prev.week }}{% endif %} edition</small></a>{% endif %}
+{% if next %}<a class="next" href="{{ next.url | relative_url }}" rel="next"><span>Next</span><strong>{{ next.title }}</strong><small>{{ next.season }} {% if next.week == 99 %}offseason{% else %}Week {{ next.week }}{% endif %} edition</small></a>{% endif %}
+</nav>
+{%- endif -%}

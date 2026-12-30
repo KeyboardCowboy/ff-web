@@ -82,6 +82,13 @@ small { display: block; font-size: 16px; }
 .story .story-body p { font-size: 20px; line-height: 1.6; }
 .story .story-body > p:first-child::first-letter { float: left; padding: 6px 10px 0 0; font: 400 112px/.78 var(--head); color: var(--rust); }
 .story .fine { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; }
+.story-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; margin-top: 36px; padding-top: 18px; border-top: 4px solid var(--navy); }
+.story-nav a { display: block; padding: 6px 0; text-decoration: none; }
+.story-nav .next { grid-column: 2; text-align: right; }
+.story-nav span { font-size: 16px; font-weight: 600; color: var(--rust); }
+.story-nav strong { display: block; margin: 4px 0 6px; font: 400 clamp(24px, 4vw, 32px)/1.05 var(--head); }
+.story-nav a:hover strong { text-decoration: underline; }
+.story-nav small { display: block; font-size: 16px; line-height: 1.35; }
 .more a { display: inline-block; padding: 10px 0; font-size: 18px; font-weight: 600; }
 
 /* News */
